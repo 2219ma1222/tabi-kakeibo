@@ -37,7 +37,9 @@ function sums(list){var m={},y=0;list.forEach(function(e){m[e.cur]=(m[e.cur]||0)
 function md(d){var a=d.split('-');return +a[1]+'/'+(+a[2])}
 function fd(d){if(!d)return '';var a=d.split('-');return a[0]+'/'+(+a[1])+'/'+(+a[2])}
 var IC={
- dollar:'<line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+ x:'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+ menu:'<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>',
+ trash:'<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>',
  back:'<polyline points="15 18 9 12 15 6"/>',
  plus:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>'};
@@ -46,17 +48,17 @@ function ic(n){return '<svg viewBox="0 0 24 24">'+IC[n]+'</svg>'}
 function render(){
   var a=$('#app'),h='';
   if(V.p==='home'){
-    h='<div class="hdr"><span></span><button class="ib" onclick="rates()" aria-label="為替レート">'+ic('dollar')+'</button></div><h1>Account book</h1><div class="stack">';
+    h='<div class="hdr"><span></span><button class="ib" onclick="rates()" aria-label="為替レート">'+ic('gear')+'</button></div><h1>Account book</h1><div class="stack">';
     if(!S.trips.length)h+='<p class="empty">旅行がありません。下のボタンから追加してください。</p>';
     S.trips.slice().sort(function(a,b){return(b.start||'').localeCompare(a.start||'')}).forEach(function(t){
       var s=sums(tripExp(t.id));
-      h+='<div class="card trip" onclick="openTrip(\''+t.id+'\')"><div class="tl"><p>'+E(t.name)+'</p><p class="s">'+fd(t.start)+(t.end?'-'+fd(t.end):'')+'・'+t.base+'</p></div><p class="amt">'+yen(s.y)+'</p></div>'});
+      h+='<div class="sw"><button class="swd" onclick="swDel(\''+t.id+'\')" aria-label="削除" tabindex="-1">'+ic('trash')+'<span>削除</span></button><div class="card trip" onclick="openTrip(\''+t.id+'\')"><div class="tl"><p>'+E(t.name)+'</p><p class="s">'+fd(t.start)+(t.end?'-'+fd(t.end):'')+'・'+t.base+'</p></div><p class="amt">'+yen(s.y)+'</p></div></div>'});
     h+='</div><p class="dtl"><button class="tx" onclick="dataSheet()">データのバックアップ・復元</button></p><button class="fab" onclick="tripForm()" aria-label="旅行を追加">'+ic('plus')+'</button>';
   }else{
     var t=S.trips.find(function(x){return x.id===V.t});
     if(!t){V.p='home';return render()}
     var L=tripExp(t.id),s=sums(L);
-    h='<div class="hdr"><button class="ib" onclick="V.p=\'home\';render()" aria-label="戻る">'+ic('back')+'</button><button class="ib" onclick="tripForm(\''+t.id+'\')" aria-label="旅行の設定">'+ic('gear')+'</button></div><h1>'+E(t.name)+'</h1><div class="stack">';
+    h='<div class="hdr"><button class="ib" onclick="V.p=\'home\';render()" aria-label="戻る">'+ic('back')+'</button><button class="ib" onclick="tripForm(\''+t.id+'\')" aria-label="旅行の設定">'+ic('menu')+'</button></div><h1>'+E(t.name)+'</h1><div class="stack">';
     h+='<div class="total"><p class="l">旅行全体の合計・'+L.length+'件</p><div class="big"><b>'+yn(s.y)+'</b><span>円</span></div>';
     Object.keys(s.m).forEach(function(c){h+='<div class="cr"><span>'+c+'合計</span><b>'+fx(c,s.m[c])+'</b></div>'});
     h+='</div>';
@@ -72,7 +74,7 @@ function render(){
 }
 function openTrip(id){V.p='trip';V.t=id;render();scrollTo(0,0)}
 function closeSheet(){$('#sh').innerHTML=''}
-function sheet(title,body,foot){$('#sh').innerHTML='<div class="ov" onclick="if(event.target===this)closeSheet()"><div class="pn"><div class="sh"><h2>'+title+'</h2><button class="tx" onclick="closeSheet()">閉じる</button></div>'+body+'<div class="ft">'+foot+'</div></div></div>'}
+function sheet(title,body,foot){$('#sh').innerHTML='<div class="ov" onclick="if(event.target===this)closeSheet()"><div class="pn"><div class="sh"><h2>'+title+'</h2><button class="ib x" onclick="closeSheet()" aria-label="閉じる">'+ic('x')+'</button></div>'+body+'<div class="ft">'+foot+'</div></div></div>'}
 function ask(msg,label,fn){window._ok=fn;$('#dl').innerHTML='<div class="ov dl"><div class="box"><p>'+msg+'</p><div class="g2"><button class="btn" onclick="$(\'#dl\').innerHTML=\'\'">キャンセル</button><button class="btn k" onclick="$(\'#dl\').innerHTML=\'\';_ok()">'+label+'</button></div></div></div>'}
 function err(m,id){$('#msg').textContent=m;if(id)$(id).focus()}
 
@@ -108,7 +110,7 @@ function expForm(id){
    '<div class="g2 fl"><div><label style="'+lb+'">日付</label><input id="ed" type="date" value="'+(e?e.date:today())+'"></div><div><label style="'+lb+'">通貨</label><select id="ec" onchange="chCur()">'+tk+'</select></div></div>'+
    '<div class="fl"><div class="lr"><span>為替レート(1通貨 = 円)</span><span id="ri"></span></div><input id="er" inputmode="decimal" value="'+X.rate+'" oninput="X.man=1;prev()"></div><p class="msg" id="msg"></p>',
    '<button class="btn" onclick="saveExp()">'+(id?'更新':'登録')+'</button>'+(id?'<button class="btn w" onclick="delExp(\''+id+'\')">この支出を削除</button>':''));
-  prev();if(!id)setTimeout(function(){$('#ea').focus()},100);
+  prev();if(!id)setTimeout(function(){var f=$('#ea');if(f)f.focus()},100);
 }
 function chCur(){var c=$('#ec').value;X.cur=c;X.man=0;$('#er').value=rate(c);prev()}
 function prev(){
@@ -239,6 +241,50 @@ function undoImport(){
       localStorage.setItem(K+'_prev',JSON.stringify(S));S={trips:o.trips,exp:o.exp||[],rates:o.rates||{}};save();render();
       dataSheet('復元前の状態に戻しました。')}catch(e){dataSheet('戻せるデータがありませんでした。')}});
 }
+
+/* ===== ホーム画面: 左スワイプで旅行を削除 ===== */
+var SW={c:null,w:null,x0:0,y0:0,x:0,base:0,drag:false,block:0},SWW=96;
+function swSet(w,open){w.classList.toggle('open',open);w.querySelector('.trip').style.transform=open?'translateX(-'+SWW+'px)':''}
+function swClose(except){var a=document.querySelectorAll('.sw.open');for(var i=0;i<a.length;i++){if(a[i]!==except)swSet(a[i],false)}}
+function swDel(id){
+  /* 旅行と、その旅行に紐づく支出をあわせて削除(孤立した支出を残さない) */
+  S.trips=S.trips.filter(function(t){return t.id!==id});
+  S.exp=S.exp.filter(function(e){return e.tripId!==id});
+  if(V.t===id){V.t=null;V.p='home'}
+  save();render();
+}
+(function(){
+  var a=$('#app');
+  a.addEventListener('pointerdown',function(e){
+    if(e.target.closest('.swd'))return;
+    var c=e.target.closest('.sw .trip');
+    if(!c){swClose(null);return}
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    var w=c.parentNode;swClose(w);
+    SW.c=c;SW.w=w;SW.x0=e.clientX;SW.y0=e.clientY;SW.base=w.classList.contains('open')?-SWW:0;SW.x=SW.base;SW.drag=false;
+  });
+  a.addEventListener('pointermove',function(e){
+    if(!SW.c)return;
+    var dx=e.clientX-SW.x0,dy=e.clientY-SW.y0;
+    if(!SW.drag){
+      if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){SW.drag=true;SW.w.classList.add('drag');try{SW.c.setPointerCapture(e.pointerId)}catch(x){}}
+      else return;
+    }
+    SW.x=Math.max(-SWW,Math.min(0,SW.base+dx));SW.c.style.transform='translateX('+SW.x+'px)';
+  });
+  function end(){
+    if(!SW.c)return;
+    if(SW.drag){SW.w.classList.remove('drag');swSet(SW.w,SW.x<-SWW/2);SW.block=Date.now()}
+    SW.c=null;SW.drag=false;
+  }
+  a.addEventListener('pointerup',end);a.addEventListener('pointercancel',end);
+  /* スワイプ直後のクリックは無視。開いている行をタップしたら、旅行を開かずに閉じる */
+  a.addEventListener('click',function(e){
+    var c=e.target.closest('.sw .trip');if(!c)return;
+    if(Date.now()-SW.block<400){e.stopPropagation();e.preventDefault();return}
+    if(c.parentNode.classList.contains('open')){e.stopPropagation();swSet(c.parentNode,false)}
+  },true);
+})();
 
 render();
 fetchRates();
