@@ -1,0 +1,12 @@
+{
+  "name": "tabi-kakeibo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "旅の家計簿 (Account book) - 海外旅行の外貨対応家計簿",
+  "type": "module",
+  "scripts": {
+    "dev": "npx vercel dev",
+    "test:api": "node scripts/test-api.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
